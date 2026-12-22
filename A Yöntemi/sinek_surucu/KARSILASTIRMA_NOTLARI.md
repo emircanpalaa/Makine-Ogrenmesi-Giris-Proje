@@ -25,11 +25,11 @@ Seed'ler, senaryo eşlemesi ve gürültü seviyeleri için tek kaynak `Ortak/ort
 | Küme | Seed'ler | Kim kullanır |
 |---|---|---|
 | Eğitim | `train.py --seed k`: ortamlar `k*1000 + sıra` ile başlıyor, sonraki bölümler ortamın kendi rastgele akışından | RL eğitimi |
-| Ayar (tuning) | 100 – 199 | `tune.py` ile klasik yöntemin parametreleri, RL hiperparametreleri |
+| Ayar (tuning) | 100 – 199 | Klasik yöntemin parametreleri (`test_tracker.py`, `run_a.py --seed-start 100 --tag ayar`), RL hiperparametreleri |
 | Doğrulama (model seçimi) | 200000'den başlayarak (B'nin kademeli koşuları böyle; C de aynısını kullanacak) | RL'de en iyi checkpoint seçimi |
 | Değerlendirme | 100000'den başlayarak 200 bölüm: 100000 – 100199 (`Ortak/ortak_ayarlar.yaml`) | Sadece final sonuçlar. Hiçbir yöntem bu seed'lerle eğitilmez veya ayarlanmaz |
 
-Klasik yöntemi değerlendirme seed'leri üzerinde ayarlarsak ölçüt haksız şekilde iyi çıkar. Bu yüzden `tune.py` sadece ayar kümesini kullanacak.
+Klasik yöntemi değerlendirme seed'leri üzerinde ayarlarsak ölçüt haksız şekilde iyi çıkar. Bu yüzden A'nın parametreleri sadece ayar kümesinde denendi; son değerler `tracker.py` ve `agent.py` içinde.
 
 ## 3. Aynı arayüz
 

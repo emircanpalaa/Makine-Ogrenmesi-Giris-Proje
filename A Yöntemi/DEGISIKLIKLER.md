@@ -1,5 +1,9 @@
 # A Yöntemi: Değişiklik Notları
 
+## 22.12.2026: Boş tune.py kaldırıldı
+
+`sinek_surucu/classic/tune.py` ilk commit'te boş iskelet olarak açılmıştı, hiç doldurulmadı. Ayar `test_tracker.py` ve `run_a.py --seed-start 100 --tag ayar` ile ayar kümesinde (seed 100–199) yapıldı, ayrı bir betiğe gerek kalmadı. Dosya silindi, `KARSILASTIRMA_NOTLARI.md`'deki iki atıf buna göre düzeltildi. Kod ve sonuçlar değişmedi.
+
 ## 21.12.2026: Final test sonuçları ve video
 
 Emircan ortama açık arayüz ekledi (`env.est_pose()`, `reset` ve `step` bilgisinde `est_pose`; RL gözlemi de aynı tahminden).
