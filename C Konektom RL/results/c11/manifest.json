@@ -1,0 +1,53 @@
+{
+  "fingerprint": {
+    "protocol": "C11-v1-S1-300k",
+    "env_version": "v3-kunye10",
+    "reward_version": "v1",
+    "reward_parameters": {
+      "r_success": 30.0,
+      "r_collision": -20.0,
+      "r_time": -0.06,
+      "w_jerk": 0.01
+    },
+    "environment_sha256": "dd5c62e572d0ab7aac0a3c86e27ffda940905a1aabf9f2c6f970feeca35bddaa",
+    "source_sha256": {
+      "src/brain_model.py": "e2bab65c9d1943a13089fc8cc68de0e2d584651d292df4df163d9a7e054c53f4",
+      "src/ppo_policy.py": "4c71e2ba5aedc66ad2defabd14bd20b1d66cdba778da1a8bd50969d90a6729e3",
+      "src/make_random_control.py": "23af90cd06eb1b97fc0aadd8a55c9fcd7067e32a2e76a668348ca22856ccfd0b",
+      "src/experiment_metadata.py": "a3efd867c97571cd9deb62d6f6dd172ed36547ed24fa1e6c8510f939744d3253",
+      "c8_train_checkpoints.py": "ed44c6840ce611d71c2f02b0759ac290f11e47889fb2e9061e557ae33a5e4ab2"
+    },
+    "graph_sha256": {
+      "flywire": "c727420a52093277856a3d016a6e875c3c84d823963f0e5d9ab0122d85ef1af2",
+      "random_g101": "f84bc37611a1c9515e30ea3528353d6d8fc40c1265d38af70e748ca1d7e6d452",
+      "random_g102": "0b708ce094ff2210d81c45b69d0e73b9759e4726bc9863beeba7e3d62f374c83",
+      "random_g103": "2b60c39a528338a388d08c72e8e240523ee182ce637096eb47c8d11c6cd58d27"
+    },
+    "graph_seeds": [
+      101,
+      102,
+      103
+    ],
+    "train_seeds": [
+      51,
+      52,
+      53
+    ],
+    "level": 0,
+    "reward_variant": "shaped",
+    "total_timesteps": 300000,
+    "checkpoint_freq": 50000,
+    "n_steps": 512,
+    "graph_steps": 3,
+    "batch_size": 64,
+    "n_epochs": 5,
+    "learning_rate": 0.0003,
+    "validation_seed_start": 300000,
+    "validation_episodes": 100,
+    "proposed_final_test_seed_start": 400000,
+    "proposed_final_test_episodes": 200,
+    "note": "Final test must be approved by team and remain unopened until validation selection."
+  },
+  "fingerprint_sha256": "798658f15eb12b5364da34e79e3543a88cbac915b45819a1ada18ef357a9dc8a",
+  "created_at_git_commit": "32663b8b6a630770fadb0f2510179a088173b6af"
+}

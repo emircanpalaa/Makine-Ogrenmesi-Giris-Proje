@@ -1,0 +1,153 @@
+{
+  "protocol_sha256": "798658f15eb12b5364da34e79e3543a88cbac915b45819a1ada18ef357a9dc8a",
+  "selection_rule": "max success; min collision; min distance; earliest checkpoint",
+  "validation_seed_start": 300000,
+  "validation_episodes": 100,
+  "selection": [
+    {
+      "job": "flywire_s51",
+      "kind": "flywire",
+      "graph_seed": null,
+      "train_seed": 51,
+      "selected_steps": 200000,
+      "validation_success_rate": 0.0,
+      "validation_collision_rate": 0.0,
+      "validation_distance_m": 0.9712620447029137,
+      "model_path": "/Users/melihsiskular/PycharmProjects/Makine-Ogrenmesi-Giris-Proje/C Konektom RL/output/ppo_runs/c11_v1_flywire_s51_300k/checkpoints/model_200000_steps.zip",
+      "model_sha256": "50609e0f3923e9fc20b4dfd12383e7bea6e8dcd9dd3c9af5c7cb3fb263e2d046"
+    },
+    {
+      "job": "flywire_s52",
+      "kind": "flywire",
+      "graph_seed": null,
+      "train_seed": 52,
+      "selected_steps": 100000,
+      "validation_success_rate": 0.35,
+      "validation_collision_rate": 0.0,
+      "validation_distance_m": 0.9223698693688246,
+      "model_path": "/Users/melihsiskular/PycharmProjects/Makine-Ogrenmesi-Giris-Proje/C Konektom RL/output/ppo_runs/c11_v1_flywire_s52_300k/checkpoints/model_100000_steps.zip",
+      "model_sha256": "10207943a70894697f5ca955999f236a9c5d7173ef25b94e867ec138a046e745"
+    },
+    {
+      "job": "flywire_s53",
+      "kind": "flywire",
+      "graph_seed": null,
+      "train_seed": 53,
+      "selected_steps": 200000,
+      "validation_success_rate": 0.41,
+      "validation_collision_rate": 0.0,
+      "validation_distance_m": 0.7294815065729892,
+      "model_path": "/Users/melihsiskular/PycharmProjects/Makine-Ogrenmesi-Giris-Proje/C Konektom RL/output/ppo_runs/c11_v1_flywire_s53_300k/checkpoints/model_200000_steps.zip",
+      "model_sha256": "96d30b352accd03c7f62735e9199f077066b1bb192fd5f2797840a77fa52ffe9"
+    },
+    {
+      "job": "random_g101_s51",
+      "kind": "random",
+      "graph_seed": 101,
+      "train_seed": 51,
+      "selected_steps": 300000,
+      "validation_success_rate": 0.42,
+      "validation_collision_rate": 0.0,
+      "validation_distance_m": 0.6847814930149372,
+      "model_path": "/Users/melihsiskular/PycharmProjects/Makine-Ogrenmesi-Giris-Proje/C Konektom RL/output/ppo_runs/c11_v1_random_g101_s51_300k/checkpoints/model_300000_steps.zip",
+      "model_sha256": "7f7ac6bd8c29f38e3c97c253c35e9259b14f40d92fdd2bf30b7d5f6ed9ea8d1a"
+    },
+    {
+      "job": "random_g101_s52",
+      "kind": "random",
+      "graph_seed": 101,
+      "train_seed": 52,
+      "selected_steps": 300000,
+      "validation_success_rate": 0.17,
+      "validation_collision_rate": 0.0,
+      "validation_distance_m": 1.1831221605742164,
+      "model_path": "/Users/melihsiskular/PycharmProjects/Makine-Ogrenmesi-Giris-Proje/C Konektom RL/output/ppo_runs/c11_v1_random_g101_s52_300k/checkpoints/model_300000_steps.zip",
+      "model_sha256": "713ff2c5a966e3a99c5b9c29056d393728856bcae14e23c6c5ceef0d24e79828"
+    },
+    {
+      "job": "random_g101_s53",
+      "kind": "random",
+      "graph_seed": 101,
+      "train_seed": 53,
+      "selected_steps": 200000,
+      "validation_success_rate": 0.33,
+      "validation_collision_rate": 0.0,
+      "validation_distance_m": 0.893272681866978,
+      "model_path": "/Users/melihsiskular/PycharmProjects/Makine-Ogrenmesi-Giris-Proje/C Konektom RL/output/ppo_runs/c11_v1_random_g101_s53_300k/checkpoints/model_200000_steps.zip",
+      "model_sha256": "46aa01e3138b7830bae63bd62fc076050ac35c36e77fe5a507c104a7d84423e6"
+    },
+    {
+      "job": "random_g102_s51",
+      "kind": "random",
+      "graph_seed": 102,
+      "train_seed": 51,
+      "selected_steps": 200000,
+      "validation_success_rate": 0.46,
+      "validation_collision_rate": 0.0,
+      "validation_distance_m": 0.7480365744494516,
+      "model_path": "/Users/melihsiskular/PycharmProjects/Makine-Ogrenmesi-Giris-Proje/C Konektom RL/output/ppo_runs/c11_v1_random_g102_s51_300k/checkpoints/model_200000_steps.zip",
+      "model_sha256": "fb45aa24af07160af2900c5d59a2d3c715a806809a1b62e2390ca23e96111d32"
+    },
+    {
+      "job": "random_g102_s52",
+      "kind": "random",
+      "graph_seed": 102,
+      "train_seed": 52,
+      "selected_steps": 300000,
+      "validation_success_rate": 0.39,
+      "validation_collision_rate": 0.0,
+      "validation_distance_m": 0.8041250858535807,
+      "model_path": "/Users/melihsiskular/PycharmProjects/Makine-Ogrenmesi-Giris-Proje/C Konektom RL/output/ppo_runs/c11_v1_random_g102_s52_300k/checkpoints/model_300000_steps.zip",
+      "model_sha256": "808c4f329ba7b2a558a2de825169b6969114873cd82835b1430bc3388399c845"
+    },
+    {
+      "job": "random_g102_s53",
+      "kind": "random",
+      "graph_seed": 102,
+      "train_seed": 53,
+      "selected_steps": 200000,
+      "validation_success_rate": 0.0,
+      "validation_collision_rate": 0.0,
+      "validation_distance_m": 0.8464626884440465,
+      "model_path": "/Users/melihsiskular/PycharmProjects/Makine-Ogrenmesi-Giris-Proje/C Konektom RL/output/ppo_runs/c11_v1_random_g102_s53_300k/checkpoints/model_200000_steps.zip",
+      "model_sha256": "5d03d9b2f15ded3c4f98b82144485030f984daae335879eaa1e4ebd76d12a741"
+    },
+    {
+      "job": "random_g103_s51",
+      "kind": "random",
+      "graph_seed": 103,
+      "train_seed": 51,
+      "selected_steps": 300000,
+      "validation_success_rate": 0.23,
+      "validation_collision_rate": 0.0,
+      "validation_distance_m": 0.9469711906629431,
+      "model_path": "/Users/melihsiskular/PycharmProjects/Makine-Ogrenmesi-Giris-Proje/C Konektom RL/output/ppo_runs/c11_v1_random_g103_s51_300k/checkpoints/model_300000_steps.zip",
+      "model_sha256": "c2fec5afff062d908eb2a8f850c48d55f3cb7b1b7878968adb0ef4815d229489"
+    },
+    {
+      "job": "random_g103_s52",
+      "kind": "random",
+      "graph_seed": 103,
+      "train_seed": 52,
+      "selected_steps": 300000,
+      "validation_success_rate": 0.39,
+      "validation_collision_rate": 0.0,
+      "validation_distance_m": 0.7910854956345341,
+      "model_path": "/Users/melihsiskular/PycharmProjects/Makine-Ogrenmesi-Giris-Proje/C Konektom RL/output/ppo_runs/c11_v1_random_g103_s52_300k/checkpoints/model_300000_steps.zip",
+      "model_sha256": "2821ea93e9f37d8d3b47911ab83c9dacc599ab26215454a6ab83dce6587d6886"
+    },
+    {
+      "job": "random_g103_s53",
+      "kind": "random",
+      "graph_seed": 103,
+      "train_seed": 53,
+      "selected_steps": 300000,
+      "validation_success_rate": 0.47,
+      "validation_collision_rate": 0.0,
+      "validation_distance_m": 0.60327953094067,
+      "model_path": "/Users/melihsiskular/PycharmProjects/Makine-Ogrenmesi-Giris-Proje/C Konektom RL/output/ppo_runs/c11_v1_random_g103_s53_300k/checkpoints/model_300000_steps.zip",
+      "model_sha256": "deea366f3ec91d2c60dd046e27d24e3135184a20d332bbc4024a5522b0d0eb13"
+    }
+  ],
+  "final_test_status": "NOT EVALUATED; team approval required"
+}

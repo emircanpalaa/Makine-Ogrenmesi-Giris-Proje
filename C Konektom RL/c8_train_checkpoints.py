@@ -34,6 +34,7 @@ from stable_baselines3.common.callbacks import CheckpointCallback
 from stable_baselines3.common.monitor import Monitor
 from Ortak.ortam_v3 import ParkingEnv
 from ppo_policy import FlyActorCriticPolicy
+from experiment_metadata import environment_metadata, graph_sha256
 
 
 def main() -> None:
@@ -55,6 +56,8 @@ def main() -> None:
     if '/' in args.run_name or '\\' in args.run_name or args.run_name in ('.', '..'):
         p.error("--run-name must be a single directory name")
 
+    meta = environment_metadata()
+    graph_hash = graph_sha256(args.graph)
     graph = json.loads(args.graph.read_text(encoding="utf-8"))
     out = ROOT / "output" / "ppo_runs" / args.run_name
     if out.exists() and any(out.iterdir()):
@@ -107,6 +110,14 @@ def main() -> None:
             "n_epochs": 5,
             "reward_variant": "shaped",
             "training_type": "new run from scratch (NOT resume)",
+            "environment_metadata": meta,
+            "graph_sha256": graph_hash,
+            "model_architecture": "FlyActorCriticPolicy (graph actor, separate MLP critic)",
+            "obs_steer": False,
+            "goal_env": False,
+            "obs_noise_std": 0.0,
+            "pos_noise_std": 0.0,
+            "jerk_penalty": meta["reward_parameters"]["w_jerk"],
         }
         (out / "config.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
         print("Final model:", out / "model.zip")
