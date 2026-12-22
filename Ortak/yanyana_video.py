@@ -13,6 +13,7 @@ Tum paneller ayni seviye + ayni test seed'iyle baslar; en uzun bolum bitene kada
 import argparse
 import os
 import sys
+import zipfile
 from pathlib import Path
 
 import imageio
@@ -87,15 +88,24 @@ def build_players(a, levels):
         pb = {lv: (TrainEnv(level=lv, goal_env=goal, render_mode="rgb_array"),
                    (lambda m: lambda o: m.predict(o, deterministic=True)[0])(m)) for lv in levels}
         players.append((f"B: {a.b_algo.upper()}" + ("+HER" if goal else ""), pb))
-    # --- C
+    # --- C  (SAC+HER veya PPO; model dosyasindan otomatik anlasilir)
     if a.c_model:
-        from stable_baselines3 import PPO
-        from ppo_policy import FlyActorCriticPolicy  # noqa: F401  (checkpoint acmak icin gerekli)
         from Ortak.ortam_v3 import ParkingEnv as SharedEnv
-        m = PPO.load(a.c_model, device="cpu")
-        pc = {lv: (SharedEnv(level=lv, reward_variant="shaped", render_mode="rgb_array"),
+        with zipfile.ZipFile(a.c_model) as z:
+            c_sac = "actor.optimizer.pth" in z.namelist()
+        kw = dict(reward_variant="shaped")
+        if c_sac:
+            from stable_baselines3 import SAC
+            from sac_her_policy import ConnectomeSACPolicy  # noqa: F401  (checkpoint acmak icin gerekli)
+            kw.update(goal_env=True, goal_reward="sparse", goal_speed=False, obs_steer=False)
+            m = SAC.load(a.c_model, env=SharedEnv(level=0, **kw), device="cpu")
+        else:
+            from stable_baselines3 import PPO
+            from ppo_policy import FlyActorCriticPolicy  # noqa: F401
+            m = PPO.load(a.c_model, device="cpu")
+        pc = {lv: (SharedEnv(level=lv, render_mode="rgb_array", **kw),
                    (lambda m: lambda o: m.predict(o, deterministic=True)[0])(m)) for lv in levels}
-        players.append(("C: FlyWire konektom + PPO", pc))
+        players.append(("C: FlyWire " + ("SAC+HER" if c_sac else "PPO"), pc))
     return players
 
 
@@ -122,7 +132,7 @@ def main():
     ap.add_argument("--repo", required=True, help="Makine-Ogrenmesi-Giris-Proje klasoru (A ve C kodlari)")
     ap.add_argument("--b-algo", default="sac", choices=["sac", "ppo"])
     ap.add_argument("--b-model", help="B modeli (.zip)")
-    ap.add_argument("--c-model", help="C modeli (.zip, FlyActorCriticPolicy)")
+    ap.add_argument("--c-model", help="C modeli (.zip, SAC+HER veya PPO)")
     ap.add_argument("--levels", default="0,1,4")
     ap.add_argument("--episodes", type=int, default=3)
     ap.add_argument("--first-seed", type=int, default=100000)
